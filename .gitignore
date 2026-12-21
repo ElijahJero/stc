@@ -1,0 +1,13 @@
+node_modules/
+data/
+npm-debug.log*
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+graphify-out/
+*.log
+coverage/
+.idea/
+.vscode/

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Spoiler Twitch Chat</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <section id="login-view" class="login-view hidden">
+      <div class="login-card">
+        <p class="eyebrow">Spoiler Twitch Chat</p>
+        <h1>Sign in to chat</h1>
+        <p id="login-copy">Connect your Twitch account to open this channel with chat, pins, and moderation tools.</p>
+        <p id="login-error" class="error hidden"></p>
+        <div class="login-actions">
+          <a id="login-redirect" class="btn primary" href="/auth/twitch">Sign in with Twitch</a>
+          <button type="button" id="login-device" class="btn">Use a device code</button>
+        </div>
+        <div id="device-box" class="device-box hidden">
+          <p>Go to <a href="https://www.twitch.tv/activate" target="_blank" rel="noreferrer">twitch.tv/activate</a> and enter:</p>
+          <p id="device-code" class="device-code"></p>
+          <p id="device-status" class="hint">Waiting for authorization…</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="app-view" class="app-view hidden">
+      <header class="topbar">
+        <div class="brand">
+          <span class="live-dot" id="status-dot" aria-hidden="true"></span>
+          <div>
+            <div id="channel-label">chat</div>
+            <div id="mode-chips" class="mode-chips"></div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="pill" id="delay-pill">10s shield</span>
+          <span class="pill muted" id="status-pill">connecting</span>
+          <form id="admin-switch" class="admin-switch">
+            <input id="admin-channel" maxlength="25" placeholder="any channel" autocomplete="off" />
+            <button type="submit" class="icon-btn">Open</button>
+          </form>
+          <button type="button" id="chatters-btn" class="icon-btn" title="Chatters">Users</button>
+          <button type="button" id="mods-btn" class="icon-btn hidden" title="Moderation">Mod</button>
+          <button type="button" id="settings-btn" class="icon-btn" title="Settings">Settings</button>
+          <button type="button" id="user-btn" class="user-chip" title="Account"></button>
+        </div>
+      </header>
+
+      <div id="pin-bar" class="pin-bar hidden">
+        <div>
+          <div class="pin-label">Pinned</div>
+          <div id="pin-text"></div>
+        </div>
+        <button type="button" id="unpin-btn" class="icon-btn hidden">Unpin</button>
+      </div>
+
+      <main id="chat" class="chat" aria-live="polite"></main>
+      <button type="button" id="jump" class="jump hidden">Jump to bottom</button>
+
+      <div id="reply-bar" class="reply-bar hidden">
+        <span id="reply-label"></span>
+        <button type="button" id="reply-cancel" class="icon-btn">Cancel</button>
+      </div>
+
+      <form id="composer" class="composer">
+        <button type="button" id="emote-btn" class="icon-btn" title="Emotes">☺</button>
+        <input id="composer-input" maxlength="500" autocomplete="off" placeholder="Send a message" />
+        <button type="submit" class="btn primary">Chat</button>
+      </form>
+    </section>
+
+    <aside id="emote-panel" class="drawer hidden">
+      <header><strong>Emotes</strong><button type="button" class="icon-btn" data-close="emote-panel">Close</button></header>
+      <input id="emote-search" type="search" placeholder="Search emotes" />
+      <div id="emote-grid"></div>
+    </aside>
+
+    <aside id="settings-panel" class="drawer hidden">
+      <header><strong>Settings</strong><button type="button" class="icon-btn" data-close="settings-panel">Close</button></header>
+      <label class="check"><input type="checkbox" id="spoiler-enabled" /> Spoiler shield</label>
+      <label>Delay (seconds)<input type="number" id="spoiler-delay" min="0" max="60" /></label>
+      <label>Bypass names<input type="text" id="spoiler-bypass" placeholder="friend1,friend2" /></label>
+      <label class="check"><input type="checkbox" id="bypass-mods" checked /> Bypass mods</label>
+      <label class="check"><input type="checkbox" id="bypass-vips" checked /> Bypass VIPs</label>
+      <label class="check"><input type="checkbox" id="theme-compact" /> Compact theme</label>
+      <button type="button" id="logout-btn" class="btn">Sign out</button>
+    </aside>
+
+    <aside id="mod-panel" class="drawer hidden">
+      <header><strong>Moderation</strong><button type="button" class="icon-btn" data-close="mod-panel">Close</button></header>
+      <div id="mod-settings" class="mod-settings"></div>
+      <button type="button" id="clear-chat-btn" class="btn danger">Clear chat</button>
+    </aside>
+
+    <aside id="chatters-panel" class="drawer hidden">
+      <header><strong>Chatters</strong><button type="button" class="icon-btn" data-close="chatters-panel">Close</button></header>
+      <div id="chatters-list" class="chatters-list"></div>
+    </aside>
+
+    <aside id="user-card" class="drawer hidden">
+      <header><strong id="user-card-name">User</strong><button type="button" class="icon-btn" data-close="user-card">Close</button></header>
+      <div id="user-card-actions" class="stack"></div>
+    </aside>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

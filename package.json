@@ -1,0 +1,18 @@
+{
+  "name": "spoiler-twitch-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted signed-in Twitch chat client with an optional spoiler shield for OBS",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}

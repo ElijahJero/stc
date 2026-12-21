@@ -1,0 +1,28 @@
+services:
+  stc:
+    image: ghcr.io/elijahjero/spoiler-twitch-chat:latest
+    # Local build override:
+    # build: .
+    restart: unless-stopped
+    expose:
+      - "3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      PUBLIC_URL: ${PUBLIC_URL:-https://stc.galaxystudios.link}
+      TWITCH_CLIENT_ID: ${TWITCH_CLIENT_ID:-}
+      TWITCH_CLIENT_SECRET: ${TWITCH_CLIENT_SECRET:-}
+      SESSION_SECRET: ${SESSION_SECRET:-change-me}
+      DATA_DIR: /data
+    volumes:
+      - stc-data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  stc-data:

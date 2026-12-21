@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Spoiler Twitch Chat</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="landing">
+    <main class="landing-card">
+      <p class="eyebrow">Signed-in Twitch chat client</p>
+      <h1>Spoiler Twitch Chat</h1>
+      <p>
+        Sign in with Twitch, then open any channel. Chat, pins, emotes, and moderation tools stay available, with an optional spoiler shield.
+      </p>
+      <form id="open-dock" class="landing-form">
+        <label>
+          Channel
+          <input name="channel" placeholder="channelname" autocomplete="off" required />
+        </label>
+        <label>
+          Delay (seconds)
+          <input name="delay" type="number" min="0" max="60" value="10" />
+        </label>
+        <button type="submit">Open chat</button>
+      </form>
+      <p id="auth-error" class="error hidden"></p>
+      <p class="hint">You will be asked to sign in with Twitch before the chat client loads.</p>
+    </main>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const authError = params.get('auth_error') || params.get('error');
+      const authDescription = params.get('auth_error_description') || params.get('error_description') || authError;
+      if (authError) {
+        const el = document.getElementById('auth-error');
+        el.textContent = authError === 'redirect_mismatch'
+          ? 'Twitch rejected the redirect URI. Check the OAuth Redirect URL in the Twitch developer console.'
+          : 'Twitch sign-in failed: ' + authDescription;
+        el.classList.remove('hidden');
+      }
+      document.getElementById('open-dock').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        const channel = String(data.get('channel') || '')
+          .trim()
+          .replace(/^#/, '')
+          .toLowerCase();
+        const delay = String(data.get('delay') || '10');
+        if (!channel) return;
+        location.href = '/' + encodeURIComponent(channel) + '?delay=' + encodeURIComponent(delay);
+      });
+    </script>
+  </body>
+</html>

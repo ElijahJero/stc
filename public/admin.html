@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Open any chat</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="landing">
+    <main class="landing-card">
+      <p class="eyebrow">Channel picker</p>
+      <h1>Open any chat</h1>
+      <p id="admin-copy">Sign in with Twitch to watch any channel.</p>
+      <p id="admin-error" class="error hidden"></p>
+      <div id="admin-login" class="login-actions hidden">
+        <a id="admin-redirect" class="btn primary" href="/auth/twitch?return=%2Fchannels">Sign in with Twitch</a>
+      </div>
+      <form id="admin-open" class="landing-form hidden">
+        <label>
+          Channel
+          <input name="channel" placeholder="channelname" autocomplete="off" required />
+        </label>
+        <label>
+          Delay (seconds)
+          <input name="delay" type="number" min="0" max="60" value="10" />
+        </label>
+        <button type="submit">Open chat</button>
+      </form>
+      <div id="admin-active" class="admin-active hidden">
+        <p class="hint">Active docks</p>
+        <div id="admin-channel-list" class="stack"></div>
+      </div>
+    </main>
+    <script src="/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+node_modules
+npm-debug.log*
+.git
+.github
+.gitignore
+graphify-out
+README.md
+docker-compose.yml
+*.md
+test
+.env
+.env.*
+.DS_Store
