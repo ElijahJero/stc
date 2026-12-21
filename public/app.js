@@ -113,6 +113,20 @@
     return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }
 
+  function formatFollowDuration(minutes) {
+    const value = Number(minutes) || 0;
+    if (value <= 0) return '';
+    if (value % 10080 === 0) return `${value / 10080}w`;
+    if (value % 1440 === 0) return `${value / 1440}d`;
+    if (value % 60 === 0) return `${value / 60}h`;
+    return `${value}m`;
+  }
+
+  function followersChip(minutes) {
+    const duration = formatFollowDuration(minutes);
+    return duration ? `Followers for ${duration}` : 'Followers only';
+  }
+
   function badgeEntries(badges) {
     if (!badges) return [];
     if (typeof badges === 'string') {
@@ -461,7 +475,7 @@
     if (!state) return;
     const chips = [];
     if (state.emoteOnly) chips.push('emote only');
-    if (state.followersOnly >= 0) chips.push(state.followersOnly ? `followers ${state.followersOnly}m` : 'followers');
+    if (state.followersOnly >= 0) chips.push(followersChip(state.followersOnly));
     if (state.subsOnly) chips.push('subs only');
     if (state.slow > 0) chips.push(`slow ${state.slow}s`);
     if (state.r9k) chips.push('unique');
