@@ -2,13 +2,14 @@ name: Publish image
 
 on:
   push:
-    branches: [main]
+    branches: [master]
     tags: ["v*"]
   workflow_dispatch:
 
 permissions:
   contents: read
   packages: write
+  actions: write
 
 jobs:
   publish:
